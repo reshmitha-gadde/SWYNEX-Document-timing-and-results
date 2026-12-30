@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,status,evidence
+T01,Normal input,1,Verify waveform,Pending,evidence/vivado_waveform.png
+T02,Missing or empty input,Flag missing input,Verify handling,Pending,inputs/practice-data.csv
+T03,Reset active,0,Verify waveform,Pending,evidence/vivado_waveform.png

@@ -1,0 +1,76 @@
+module digital_controller_tb;
+
+reg clk;
+reg reset;
+reg enable;
+reg input_a;
+reg input_b;
+
+wire controller_out;
+
+digital_controller DUT (
+    .clk(clk),
+    .reset(reset),
+    .enable(enable),
+    .input_a(input_a),
+    .input_b(input_b),
+    .controller_out(controller_out)
+);
+
+// Clock generation
+initial begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+// Test sequence
+initial begin
+
+    reset = 1;
+    enable = 0;
+    input_a = 0;
+    input_b = 0;
+
+    #10;
+
+    reset = 0;
+
+    // Test 1
+    enable = 1;
+    input_a = 0;
+    input_b = 0;
+    #10;
+
+    // Test 2
+    input_a = 0;
+    input_b = 1;
+    #10;
+
+    // Test 3
+    input_a = 1;
+    input_b = 0;
+    #10;
+
+    // Test 4
+    input_a = 1;
+    input_b = 1;
+    #10;
+
+    // Test 5
+    enable = 0;
+    input_a = 1;
+    input_b = 1;
+    #10;
+
+    // Test 6
+    reset = 1;
+    #10;
+
+    reset = 0;
+    #10;
+
+    $finish;
+
+end
+
+endmodule
